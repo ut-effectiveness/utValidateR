@@ -213,8 +213,8 @@ aux_info <- list(
   etpl_course_ids = etpl_course_ids,
 
   # Inventories
-  building_inventory = building_list$building_number, #C19c and others, TODO: get from a query
-  rooms_inventory = c(building_list$building_number) #C19d and others, TODO: get from a query
+  building_inventory = building_list$building_number,
+  rooms_inventory = c(building_list$building_number)
 )
 
 

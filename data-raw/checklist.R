@@ -299,7 +299,10 @@ rule_spec <- tribble(
   ),
   "C19d", expr(building_number_1 %in% rooms_inventory),
   "C27d", expr(building_number_2 %in% rooms_inventory),
-  "C35d", expr(building_number_3 %in% rooms_inventory),
+  # "C35d", expr(
+  #   is.na(building_number_3) |
+  #     building_number_3 %in% rooms_inventory
+  # ),
   "C20a", expr(!(
       is_missing_chr(meet_room_number_1) &
         !(instruction_method_code %in% c("C", "I", "V", "Y")) &

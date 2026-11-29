@@ -384,7 +384,7 @@ rule_spec <- tribble(
         g_trans_total_num < 0 |
         !matches_regex(g_trans_total_trim, "^[0-9]*\\.?[0-9]+$")
     )
-  }), # TODO: verify mapping of rules to fields
+  }),
   "G13a", expr(is_valid_credits(required_credits)),
   "G14a", expr(is_valid_credits(total_cumulative_ap_credits_earned, missing_ok = TRUE)),
   "G15a", expr(is_valid_credits(total_cumulative_clep_credits_earned, missing_ok = TRUE)),

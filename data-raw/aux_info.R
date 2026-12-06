@@ -5,6 +5,7 @@
 #concurrent_csv("analytics_quad_concurrent_course.xlsx")
 #concurrent_list <- read.csv("sandbox/analytics_quad_concurrent_courses.csv")
 building_list <- read.csv("sandbox/ut-b-2026.csv")   #updated from space inventory.
+room_list <- read.csv("sandbox/ut-r-2026.csv").    #updated from space inventory.
 
 # ISO country codes from csv
 iso_countries <- read.csv("sandbox/iso-countries.csv")

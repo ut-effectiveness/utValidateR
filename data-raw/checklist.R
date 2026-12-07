@@ -269,12 +269,13 @@ rule_spec <- tribble(
   "C17a", expr(!((is.na(trimws(meet_days_1)) | trimws(meet_days_1) == "") &
          !(instruction_method_code %in% c("C","I","V","Y")) & (section_format_type_code %in% c("LEC","LEL","LAB")) &
          (budget_code != "SF") & (room_use_code_1 %in% c("110","210")) & (version_desc == "End of Term"))),
-  "C25a", expr(utValidateR::is_missing_chr(trimws(meet_days_2)) | !utValidateR::is_missing_chr(trimws(meet_days_1)) |
-      (ushe_c_site_type == "V")) ,
-  "C33a", expr(!(!(is.na(trimws(meet_days_3)) | trimws(meet_days_3) == "") &
-      ((is.na(trimws(meet_days_2)) | trimws(meet_days_2) == "") |
-          (is.na(trimws(meet_days_1)) | trimws(meet_days_1) == "")) &
-      !(ushe_c_site_type == "V" & ushe_c_site_type2 == "V"))),
+  "C25a", expr(
+    utValidateR::is_missing_chr(trimws(meet_days_2)) |!utValidateR::is_missing_chr(trimws(meet_days_1)) |
+      ushe_c_site_type %in% c("V", NA_character_)),
+  "C33a", expr(
+    utValidateR::is_missing_chr(trimws(meet_days_3)) | (!utValidateR::is_missing_chr(trimws(meet_days_1)) &
+         !utValidateR::is_missing_chr(trimws(meet_days_2))) | (ushe_c_site_type %in% c("V", NA_character_) &
+         ushe_c_site_type2 %in% c("V", NA_character_))),
   "C18", expr(is.na(meet_building_id_1) | !equivalent(meet_building_id_1, building_number_1)),
   "C26", expr(is.na(meet_building_id_2) | !equivalent(meet_building_id_2, building_number_2)),
   "C34", expr(is.na(meet_building_id_3) | !equivalent(meet_building_id_3, building_number_3)),

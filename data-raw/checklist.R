@@ -348,11 +348,11 @@ rule_spec <- tribble(
       (nchar(instructor_employee_id) == 8 &
          grepl("^[0-9]", instructor_employee_id))),
   "C42c", expr(
-    campus_id == "XXX" |
+    campus_id %in% "XXX" |
       !(
         !is_missing_chr(c_instruct_id) &
-          matches_regex(trimws(c_instruct_id), "^[A-Za-z]") &
-          toupper(substr(trimws(c_instruct_id), 1, 1)) != "D")), # valid_i_banner id is "D" for Utah Tech
+          matches_regex(trimws(c_instruct_id), "^[A-Za-z]", missing_ok = FALSE) &
+          toupper(substr(trimws(c_instruct_id), 1, 1)) != "D")),
   "C44", expr(!is_missing_chr(section_format_type_code)),
   "C44a", expr(is_valid_values(c_instruct_type, valid_instruct_types, missing_ok = TRUE)),
   "C45", expr(!is_missing_chr(college_id)),

@@ -44,16 +44,9 @@ rule_spec <- tribble(
                  (is.na(us_citizenship_code) & ipeds_race_ethnicity == "Non-Resident Alien") |
                  ((us_citizenship_code != 2) & ipeds_race_ethnicity == "Non-Resident Alien") |
                  (us_citizenship_code == 2 & (ipeds_race_ethnicity != "Non-Resident Alien")))),
-  "S10a", expr(
-    dplyr::case_when(
-      first_admit_state_code == "UT" &
-        !is.na(first_admit_county_code) ~
-        paste0("UT", first_admit_county_code),
-      first_admit_country_code == "US" ~ "UT099",
-      first_admit_country_code != "US" ~ "UT097",
-      TRUE ~ "UT030"
-    ) %in% paste0("UT", valid_utah_county_codes)
-  ),
+  "S10a", expr(dplyr::case_when(first_admit_state_code == "UT" & !is.na(first_admit_county_code) ~
+        paste0("UT", first_admit_county_code), first_admit_country_code == "US" ~ "UT099",
+      first_admit_country_code != "US" ~ "UT097", TRUE ~ "UT030") %in% paste0("UT", valid_utah_county_codes)),
   "S11a", expr(is_utah_county(first_admit_county_code) |
                  !(first_admit_state_code %in% "UT")),
   "S12", expr(!is.na(birth_date)),

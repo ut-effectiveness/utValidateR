@@ -518,17 +518,13 @@ is_degree_intent_consistent_program <- function(student_type_code, primary_progr
 #'
 #' @export
 normalize_utah_county <- function(x) {
-  x_chr <- as.character(x)
+  x_chr <- trimws(as.character(x))
 
-  # Remove obvious junk
-  x_chr[x_chr %in% c("False", "True")] <- NA
+  digits <- stringr::str_match(
+    x_chr, "^0*([0-9]{1,3})$"
+  )[, 2]
 
-  # Extract digits, strip leading zeros, then re-pad to 3 digits
-  cleaned <- stringr::str_extract(x_chr, "\\d+") %>%
-    stringr::str_replace("^0+", "") %>%
-    stringr::str_pad(width = 3, side = "left", pad = "0")
-
-  cleaned
+  stringr::str_pad(digits, width = 3, side = "left", pad = "0")
 }
 
 

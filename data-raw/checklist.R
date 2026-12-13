@@ -155,9 +155,7 @@ rule_spec <- tribble(
                    first_admit_state_code == "UT" &
                    is_hs_type(s_reg_status))),
   "S34d", expr(!(is.na(ssid) & has_bc_sf_course)),
-  "S34e", expr(!is.na(ssid) |
-                 (!is_hs_type(s_reg_status) &
-                    !is_freshmen_type(s_reg_status))),
+  # "S34e" removed from individual validation because the USHE eror script measures aggregate SSID coverage for FF, FH, and HS students.
   "S35a", expr(!utValidateR::is_missing_chr(s_banner_id) & nchar(s_banner_id) == 9),
   "S35b", expr(is.na(s_banner_id) | (s_banner_id != "" & stringr::str_detect(s_banner_id, "^[A-Za-z]"))),
   "S35c", expr(is_alpha_chr(substring(s_banner_id, 1, 1))),

@@ -526,7 +526,7 @@ rule_spec <- tribble(
   "UTS03", expr(!is.na(college_id)),
   "UTS04", expr(!is.na(department_id)),
   "UTS05", expr(!is_missing_chr(high_school_code)),
-  "UTS06", expr(is_degree_intent_consistent_program(s_reg_status, primary_program_code)),
+  "UTS06", expr(is_degree_intent_consistent_program(student_type_code, primary_program_code)),
   "UTS07", expr(is.na(ssid) | nchar(ssid) == 7 & stringr::str_detect(ssid, "^(1|2|3)")), #Legacy audit internal rule.
   "UTS08", expr(!(is.na(ssid) & utValidateR::is_hs_type(student_type_code))),
   "UTS10", expr(s_reg_status != "HS" | is.na(cur_prgm) | cur_prgm %in% c("ND-CONC", "ND-SA", "ND-CE", "ND-ACE", "ND-DUAL")),

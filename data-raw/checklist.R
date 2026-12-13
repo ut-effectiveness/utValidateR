@@ -375,8 +375,8 @@ rule_spec <- tribble(
   "R01a", expr(!is_missing_chr(r_inst)),
   "G02a", expr(!is_missing_chr(s_id) & !is_missing_chr(s_id)), # USHE Rule
   "G02b", expr(sis_student_id %in% TODO("Need a way to bring in students table for comparing")),
-  "G12a", expr(nchar(trimws(g_trans_total)) %in% 1:6 &
-      matches_regex(trimws(g_trans_total), "^[0-9]*[.]?[0-9]+$", missing_ok = FALSE)),
+  "G12a", expr(is.na(g_trans_total) | (nchar(trimws(g_trans_total)) %in% 1:6 &
+          matches_regex(trimws(g_trans_total), "^[0-9]*[.]?[0-9]+$", missing_ok = FALSE))),
   "G13a", expr(is_valid_credits(required_credits)),
   "G14a", expr(is_valid_credits(total_cumulative_ap_credits_earned, missing_ok = TRUE)),
   "G15a", expr(is_valid_credits(total_cumulative_clep_credits_earned, missing_ok = TRUE)),

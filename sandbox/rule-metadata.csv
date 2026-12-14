@@ -82,12 +82,12 @@ C36a,building room is missing,Database,Failure,Vicki Shurtz,BLDG Room conditiona
 C37a,invalid room max occupancy,Database,Failure,Vicki Shurtz,C_Room_Max Invalid,ssbsect_activity_date,banner.ssbsect_max_enrl,C21a
 C38a,invalid room use type,Database,Failure,Vicki Shurtz,Checking for valid values for c_room_type3,room_activity_date,space_utlz.rooms_detail.room_use_code,C22a
 C38b,missing room use type,Database,Failure,Vicki Shurtz,C_Room_type3 Missing,room_activity_date,space_utlz.rooms_detail.room_use_code,C22b
-C39a,valid start date and end date format (Summer),Database,Failure,Vicki Shurtz,Checking for valid format for c_start_date,ssbsect_activity_date,"banner.ssbsect_ptrm_start_date, banner.ssbsect_ptrm_end_date",C39a
-C39b,valid start date and end date format (Fall),Database,Failure,Vicki Shurtz,Checking for valid format for c_start_date.,ssbsect_activity_date,"banner.ssbsect_ptrm_start_date, banner.ssbsect_ptrm_end_date",C39b
-C39c,valid start date and end date format (Spring),Database,Failure,Vicki Shurtz,Checking for valid format for c_start_date.,ssbsect_activity_date,"banner.ssbsect_ptrm_start_date, banner.ssbsect_ptrm_end_date",C39c
-C40a,valid start date and end date format (Summer),Database,Failure,Vicki Shurtz,Checking for valid format for c_start_date,ssbsect_activity_date,"banner.ssbsect_ptrm_start_date, banner.ssbsect_ptrm_end_date",C39a
-C40b,valid start date and end date format (Fall),Database,Failure,Vicki Shurtz,Checking for valid format for c_start_date.,ssbsect_activity_date,"banner.ssbsect_ptrm_start_date, banner.ssbsect_ptrm_end_date",C39b
-C40c,valid start date and end date format (Spring),Database,Failure,Vicki Shurtz,Checking for valid format for c_start_date.,ssbsect_activity_date,"banner.ssbsect_ptrm_start_date, banner.ssbsect_ptrm_end_date",C39c
+C39a,invalid course start date (Summer),Database,Failure,Vicki Shurtz,Checking for valid format for c_start_date,ssbsect_activity_date,"banner.ssbsect_ptrm_start_date, banner.ssbsect_ptrm_end_date",C39a
+C39b,Invalid course start date (Fall),Database,Failure,Vicki Shurtz,Checking for valid format for c_start_date.,ssbsect_activity_date,"banner.ssbsect_ptrm_start_date, banner.ssbsect_ptrm_end_date",C39b
+C39c,invalid course start date (Spring),Database,Failure,Vicki Shurtz,Checking for valid format for c_start_date.,ssbsect_activity_date,"banner.ssbsect_ptrm_start_date, banner.ssbsect_ptrm_end_date",C39c
+C40a,Invalid course end date (Summer),Database,Failure,Vicki Shurtz,Checking for valid format for c_start_date,ssbsect_activity_date,"banner.ssbsect_ptrm_start_date, banner.ssbsect_ptrm_end_date",C39a
+C40b,invalid course end date (Fall),Database,Failure,Vicki Shurtz,Checking for valid format for c_start_date.,ssbsect_activity_date,"banner.ssbsect_ptrm_start_date, banner.ssbsect_ptrm_end_date",C39b
+C40c,vInvalid course end date (Spring),Database,Failure,Vicki Shurtz,Checking for valid format for c_start_date.,ssbsect_activity_date,"banner.ssbsect_ptrm_start_date, banner.ssbsect_ptrm_end_date",C39c
 C41a,missing course title,Database,Failure,Vicki Shurtz,C_Title is null or missing,scbcrse_activity_date,banner.scbcrse_title,C41a
 C41b,invalid title format,USHE,Failure,Vicki Shurtz,C_Title needs a minimum of 2 alpha characters together,NA,banner.scbcrse_title,C41b
 C41d,invalid title format,USHE,Failure,Vicki Shurtz,C_Title special charaters not allowed,NA,banner.scbcrse_title,C41d

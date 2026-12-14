@@ -24,19 +24,17 @@ Look in data_raw/checklist.R and search for your **check**, e.g. (S34a)
 
 There could be scenarios where you may need to use more than one of these error checks. Answering the following question orientated to the correct file or function.
 
--   is it a new check?
+- Does the rule correctly translate the legacy SQL failure
+  condition into an R pass condition? (UTS25a–c)
 
--   is the check look like it is checking the correct data point?
+- Does an existing rule already cover some or all of the
+  validation criteria? (S44c and UTS02)
 
--   does the current check use a helper function?
+- Does the SQL query provide the correct input columns and
+  values expected by the rule or helper function? (UTS06)
 
--   is there a unit test for this check?
-
--   is the data point a part of the Aux data?
-
--   is there an issue with the meta data (Database vs USHE rule)?
-
--   is there a data-file as part of this check (currently on student-file)?
+- Have the SQL joins and source data been verified before
+  modifying the validation logic? (UTS24)
 
 ## Error Check Types
 
@@ -52,7 +50,11 @@ There could be scenarios where you may need to use more than one of these error 
 
     (D) If the R code is correct, but values referenced in `aux_info` are in error (e.g. `valid_final_grades`) then these should be modified in data-raw/aux_info.R. Once changes have been made, the full aux_info.R script should be run (e.g. via `source()`) to ensure the data object is updated in the package.
 
-    (E) If the metadata for the rule is misspecified, e.g. it is labeled a Database rule when it should be a USHE rule, this should be remedied in the data-raw/metadata.R script. Running this script will regenerate sandbox/rule-metadata.R, and thereafter running the data-raw/checklist.R script will update the metadata in the `checklist` package object. (Admittedly this workflow is a little half-baked and could use revision; it was a relatively late addition that was required to accommodate anticipated changes to the State Report Data Inventory file.)
+    (E) If the rule metadata is incorrect, review the corresponding
+entry in `sandbox/rule-metadata.csv`, including the rule type
+(Database or USHE), activity date, and `ref_rule`. After making
+changes, run `data-raw/checklist.R` to regenerate the checklist
+object.
 
 ## File structure for each Type of Error Check
 
@@ -67,7 +69,7 @@ There could be scenarios where you may need to use more than one of these error 
                   │    └── testdata.R
          1        │       └── fct get_col_spec()
          1        │       └── fct get_test_data()
-                  ├── data_raw/
+                  ├── data-raw/
          2B       │   └── checklist.R,
          2B       │       └── rule_spec (a bunch of fcts)
          2D       │   └── aux_info.R
@@ -80,85 +82,55 @@ There could be scenarios where you may need to use more than one of these error 
                   │   └── testdata/
        2A, 2C     │       └── student_unit_test.csv
                   ├── sandbox/  
-         2E           └── rule-metadata.R
+         2E           └── rule-metadata.csv
 ```
 
-## Example
 
-***S34a needed to look for ssid id instead of student_id***
+## Example of checking an SSID
 
-Scenario 1: wrong data point being checked. - For example you may need to add/change a check. This may require a change in `fct rule_spec` which may use a **checker-helprs.R** function and the data in **student_unit_test.csv** would need to be altered as well.
+### Check the rule and its metadata
 
--   In this case you would change and check all the files associated with **2B and 2C**.
+Check `ref_rule` to see which rules share an expression. G20a (Graduation) uses the expression for S34a (Student), so a change affects both.
 
-### Spot to change 1
-
--   Error Check Type 2B
-
--   File: data-raw/checklist.R
-
--   Added line 147
-
-```{r, eval=FALSE}
-# change from  
-"S34a", expr(is_valid_student_id(ssid)),
-
-# change to
-  "S34a", expr(is_valid_ssid(ssid)),
+```{r shared-rule}
+checks <- get_checklist()
+ssid_checks <- checks[checks$ref_rule == "S34a", ]
+ssid_checks[c("file", "rule", "ref_rule")]
 ```
 
-The problem here is there is no function `is_valid_ssid()`. So we make one
+### Check the input and any helper functions
 
-### Spot to change 2
+S34a checks `ssid` directly in `data-raw/checklist.R`. If a rule calls a helper, review it in `R/checker-helpers.R` and check which other rules use it.
 
--   Error Check Type 2C
+After editing a rule or its metadata, rebuild the checklist and reload the package from the project root.
 
--   File: R/checker-helpers.R
-
--   Added lines 176:182
-
-```{r, eval=FALSE}
-#' @describeIn is_valid_values ssid, and begin with 1 or 2 and length of 7
-#' @export
-is_valid_ssid_id <- function(x) {
-  !is_missing_chr(x) &
-    nchar(x) == 7 &
-    (stringr::str_starts(x, "1") |
-       stringr::str_starts(x, "2"))
-}
+```{r rebuild, eval = FALSE}
+source("data-raw/checklist.R")
+devtools::load_all()
 ```
 
-So how do we know this will work? We will make a unit-test.
+### Test the change
 
-### Spot to change 3
+Rerun step 1 to pick up any changes. Both rules should accept a valid SSID and flag one that is too short.
 
--   Error Check Type 2C
-
--   File: tests/testthat/test-checker-helpers.R
-
--   Added lines 285:290
-
-```{r, eval=FALSE}
-test_that("is_valid_ssid works", {
-  message("TODO: Checking to see if this works")
-  input <- c("1234567", "2345678", "3456789", "23", "12", "",   NA)
-  out1  <- c(TRUE, TRUE, FALSE, FALSE, FALSE, FALSE,  FALSE)
-  expect_equal(is_valid_ssid(input), out1)
-})
+```{r check-ssid}
+students <- data.frame(
+  ssid = c("1234567", "123"),
+  goradid_activity_date = as.Date("2026-01-01")
+)
+result <- do_checks(students, ssid_checks, aux_info)
+result[c("ssid", "S34a_status", "G20a_status")]
 ```
 
-You can run your unit test to make sure it works.
+If the requirements changed, update the relevant test cases in `inst/testdata/student_unit_test.csv` and `tests/testthat/`. Run `devtools::test()`.
 
-Now we only need to update .csv data that has the data check.
+### Verify the change in DataStewardAudits
 
-### Spot to change 4
+Install the updated utValidateR package in the app project and restart R. Check the installed expression for the rule you changed.
 
--   Error Check Type 2C
+```{r installed-rule, eval = FALSE}
+checks <- utValidateR::get_checklist("student", "database")
+checks$checker[checks$rule == "UTS25a"]
+```
 
--   File inst/testdata/student_unit_test.csv
-
--   Added data in row 63
-
-| row | USHE element | USHE rule | Expected value | ssn         | ssid    |
-|-----|:-------------|:----------|:---------------|:------------|:--------|
-| 63  | S34          | S34A      | fail           | 348-61-4856 | 3354960 |
+For a migrated rule such as UTS25a, compare one known pass and one known failure in the app with the legacy audit for the same term.

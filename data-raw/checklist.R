@@ -186,7 +186,7 @@ rule_spec <- tribble(
   "S47c", expr(
     primary_major_desc %in% c("House Bill 60", "Step2theU") |
       matches_regex(primary_major_desc,
-                    "^[a-zA-Z' \\- & /]*$",
+                    "^[A-Za-z' ,&/-]*$",
                     missing_ok = TRUE)
   ),
   "S48a", expr(is_alpha_chr(secondary_major_college_id)),

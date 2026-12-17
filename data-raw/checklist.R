@@ -191,8 +191,12 @@ rule_spec <- tribble(
   ),
   "S48a", expr(is_alpha_chr(secondary_major_college_id)),
   "S49a", expr(is_missing_chr(secondary_major_cip_code) | !is_missing_chr(secondary_major_desc)),
-  "S49b", expr(matches_regex(secondary_major_desc, "^[a-zA-Z' \\- & /]*$", #alpha plus space, apostrophe, hyphen, ampersand, forward slash
-                             missing_ok = TRUE)),
+  "S49b", expr(
+    secondary_major_desc %in% c("House Bill 60", "Step2theU") |
+      matches_regex(secondary_major_desc,
+                    "^[A-Za-z' ,&/-]*$",
+                    missing_ok = TRUE)
+  ),
   "C00",  expr(!is_duplicated(cbind(term_id, subject_code, course_number, section_number))),
   "C04a", expr(nchar(course_number) != 3 | nchar(course_number) != 2 | nchar(course_number) != 1),
   "C04c", expr(!stringr::str_detect(course_number, "^[89]")),

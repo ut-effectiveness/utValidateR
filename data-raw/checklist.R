@@ -183,8 +183,12 @@ rule_spec <- tribble(
   "S47b", expr(is_missing_chr(primary_major_desc) |
                  is_missing_chr(secondary_major_desc) |
                  (primary_major_desc != secondary_major_desc)),
-  "S47c", expr(matches_regex(primary_major_desc, "^[a-zA-Z' \\- & /]*$", #alpha plus space, apostrophe, hyphen, ampersand, forward slash
-                             missing_ok = TRUE)),
+  "S47c", expr(
+    primary_major_desc %in% c("House Bill 60", "Step2theU") |
+      matches_regex(primary_major_desc,
+                    "^[a-zA-Z' \\- & /]*$",
+                    missing_ok = TRUE)
+  ),
   "S48a", expr(is_alpha_chr(secondary_major_college_id)),
   "S49a", expr(is_missing_chr(secondary_major_cip_code) | !is_missing_chr(secondary_major_desc)),
   "S49b", expr(matches_regex(secondary_major_desc, "^[a-zA-Z' \\- & /]*$", #alpha plus space, apostrophe, hyphen, ampersand, forward slash
